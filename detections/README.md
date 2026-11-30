@@ -1,6 +1,33 @@
 # Cowrie + Wazuh Detection Work
 
-This directory will contain detection documentation and sanitized rule exports after the log pipeline is verified.
+This directory contains the detection-development workflow for the AWS Cowrie + Wazuh lab. Keep host authentication detections separate from honeypot detections until the Cowrie telemetry path is verified.
+
+## Detection status — 2026-11-30
+
+### Host authentication / privilege activity
+
+Two custom Wazuh rules were tested against host authentication activity:
+
+| Rule ID | Purpose | Level | Status |
+|---|---|---:|---|
+| `100010` | Successful privileged-access activity | 5 | Tested |
+| `100011` | Failed sudo authentication | 7 | Tested |
+
+The Wazuh analysis configuration test completed successfully (`wazuh-analysisd -t`, exit code `0`), and the Wazuh service was confirmed active and running after the rule work.
+
+These are host-level authentication/privilege detections. They are not Cowrie detections. The temporary `soc-test` account used during testing was removed.
+
+Before publishing exported rule XML or screenshots, review and sanitize the exact rule definitions and alert evidence. Do not include account names, internal addresses, or other identifying host details.
+
+## Cowrie-specific detections — not yet validated
+
+No Cowrie-specific Wazuh detection is claimed as implemented or validated. The November 30 Wazuh event review showed authentication-related events, but Cowrie event searches did not return matching results.
+
+Candidate detections after ingestion is confirmed:
+
+- Repeated failed logins within a defined interval.
+- Suspicious command input in a Cowrie session.
+- A successful login after repeated failures, only if the available data supports reliable correlation.
 
 ## Required workflow
 
@@ -13,12 +40,6 @@ This directory will contain detection documentation and sanitized rule exports a
 7. Assess false positives, gaps, and tuning.
 8. Record the result using the [SIEM detection validation template](https://github.com/Afukam/SIEM-lab-series/blob/main/DETECTION-VALIDATION-TEMPLATE.md).
 
-## Candidate detections
+## Publication requirements
 
-- Repeated failed logins within a defined interval.
-- Suspicious command input in a Cowrie session.
-- A successful login after repeated failures, only if the available data supports reliable correlation.
-
-## Status
-
-No Cowrie-specific Wazuh detection in this directory is claimed as implemented or validated yet. Add a rule only after confirming the event schema and test procedure. Sanitize all exported rules and evidence before publication.
+For each validated detection, document the exact rule/query, prerequisites, controlled test steps, expected and observed results, alert details, false-positive considerations, and limitations. Sanitize exported rules and evidence before publication.
