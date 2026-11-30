@@ -60,7 +60,11 @@ Do not assume event IDs or field names. Derive them from actual captured events 
 - [ ] Recheck vendor advisories and package repository status for a fixed package.
 - [ ] Record the final assessment only when supported by current vendor guidance and host evidence.
 
-### 6. Investigation case study
+### 6. Vulnerability management report
+
+- [Initial CVE-2026-99513 applicability assessment](./vulnerability-management/CVE-2026-99513-INITIAL-ASSESSMENT.md)
+
+### 7. Investigation case study
 
 - [ ] Build a sanitized event timeline from one controlled test.
 - [ ] Explain what the honeypot recorded and what it did not establish.
