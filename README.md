@@ -16,6 +16,7 @@ An AWS-hosted security monitoring lab using Cowrie to emulate an SSH service and
 - [Evidence plan and completion checklist](./EVIDENCE-PLAN.md)
 - [Detection development workflow](./detections/README.md)
 - [Troubleshooting log](./TROUBLESHOOTING-LOG.md)
+- [Vulnerability management case study — CVE-2026-99513](./vulnerability-management/CVE-2026-99513-INITIAL-ASSESSMENT.md)
 
 ## Other Ideas and Notes
 
