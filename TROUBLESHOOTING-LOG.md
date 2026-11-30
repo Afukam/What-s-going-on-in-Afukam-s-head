@@ -68,19 +68,45 @@ Confirm the application's working directory and configured log path rather than 
 
 **Status:** The precise final IAM/SSM root cause should be documented only after reviewing the final instance role and SSM agent status. Do not publish account IDs, security-group IDs, public addresses, or credentials.
 
-## 6. Wazuh dashboard access
+## 6. Wazuh dashboard access and agent baseline
 
 **Symptom:** Opening `https://localhost:8443` in the browser returned connection refused, even though the Wazuh dashboard was subsequently accessed and an agent was visible as running.
 
 **Learning:** `localhost` refers to the machine running the browser. A local browser URL does not automatically reach a dashboard on a remote AWS instance. Confirm the intended access method, listener, port, and any tunnel or proxy before diagnosing the dashboard as down.
 
-**Verified progress:** Wazuh dashboard access was established and an agent was confirmed running.
+**Verified progress:** Wazuh dashboard access was established and an agent was confirmed running. Both lab instances were restarted during the November 30 session, after which the dashboard was accessible again.
 
-**Still to verify:** Which host the agent represents, manager health, and the complete Cowrie JSON ingestion path.
+## 7. November 30, 2026 — Wazuh host authentication rules
 
-## 7. Current blocker — end-to-end telemetry validation
+**Work performed:**
 
-Seeing an agent in Wazuh is not sufficient to prove Cowrie log ingestion. The next validation sequence is:
+- Reviewed the Wazuh dashboard's authentication-related events after restarting the lab instances. The dashboard showed 11 events during the review; the visible events were authentication-related.
+- Tested custom rule `100010` for successful privileged-access activity (level 5).
+- Tested custom rule `100011` for failed sudo authentication (level 7).
+- Ran the Wazuh analysis configuration test:
+
+```bash
+sudo /var/ossec/bin/wazuh-analysisd -t
+echo $?
+```
+
+**Outcome:** The analysis configuration test returned exit code `0`, and the Wazuh service was confirmed active and running. The temporary `soc-test` account used during testing was removed.
+
+**Important scope note:** These rules cover host authentication/privilege activity. They do not prove Cowrie events are being ingested and are not Cowrie-specific detections. Exact rule XML and sanitized alert evidence should be added after reviewing the final configuration and test records.
+
+## 8. November 30, 2026 — Initial CVE-2026-99513 applicability review
+
+**Work performed:** Reviewed the Cowrie host's installed Ubuntu AWS kernel package information and checked for NFS-related packages, the NFS server service, and relevant loaded modules.
+
+**Observed details:** The installed kernel package shown during the review was `7.0.0-1018.19~24.04.1`. The NFS components checked were absent, and no fixed package was identified in the configured package repository at that time.
+
+**Disposition:** Monitor for vendor advisory and package updates. This is an initial applicability review, not proof of remediation or a conclusive statement that every possible exposure path is absent. Reassess when vendor guidance or package availability changes.
+
+## 9. Current blocker — end-to-end Cowrie telemetry validation
+
+Seeing an agent in Wazuh is not sufficient to prove Cowrie log ingestion. During the November 30 review, the visible Wazuh events were authentication-related and Cowrie-specific event searches did not return matching results.
+
+The next validation sequence is:
 
 1. Confirm which host the Wazuh agent represents.
 2. Confirm Cowrie JSON path and read permissions.
@@ -99,5 +125,7 @@ Only after this should the project claim successful Cowrie-to-Wazuh integration.
 - Use process inspection to understand how an application was launched.
 - Distinguish a local browser address from a remote service address.
 - Validate telemetry end to end with a newly generated event.
+- Keep host authentication detections distinct from honeypot detections.
+- Treat vulnerability applicability checks as time-bound assessments, not remediation claims.
 - Record failed attempts and the evidence that led to a fix.
 - Keep the honeypot isolated until monitoring, access controls, and cost controls are understood.
