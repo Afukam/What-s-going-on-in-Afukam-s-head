@@ -1,10 +1,17 @@
 # AWS Cowrie + Wazuh — Evidence Plan
 
-This plan defines the evidence required to turn the current homelab into a reproducible security-operations case study. It is deliberately separate from the progress log: a planned test is not a completed test.
+This plan defines the evidence required to turn the current homelab into a reproducible security-operations case study. A planned test is not a completed test.
 
-## Current verified baseline
+## Current verified baseline — 2026-11-30
 
-As of the latest project notes (2026-11-26), Wazuh dashboard access and an active agent were observed. Cowrie-to-Wazuh ingestion, event parsing, custom detections, and alert validation remain unverified. The honeypot has only been tested through controlled client activity; it must not be described as receiving unsolicited internet traffic.
+- Wazuh dashboard access was restored after restarting the lab instances.
+- A Wazuh agent was observed running.
+- The dashboard showed 11 events during the November 30 review; the visible events were authentication-related.
+- Two custom Wazuh rules for host authentication/privilege activity were tested: rule `100010` (successful privileged-access activity, level 5) and rule `100011` (failed sudo authentication, level 7).
+- `wazuh-analysisd -t` completed successfully with exit code `0`; the Wazuh service was confirmed active and running.
+- The temporary `soc-test` account was removed.
+- Cowrie-specific event searches did not return matching results during the review. Cowrie-to-Wazuh ingestion remains unverified.
+- An initial CVE-2026-99513 applicability review was performed on the Cowrie host. NFS-related packages, service, and modules checked were absent; no fixed package was identified in the configured repository. The disposition was to monitor for vendor/package guidance, not to claim remediation.
 
 ## Evidence milestones
 
@@ -24,7 +31,18 @@ As of the latest project notes (2026-11-26), Wazuh dashboard access and an activ
 - [ ] Record timestamps/timezone and demonstrate that the event fields are searchable.
 - [ ] Document any parsing differences or missing fields.
 
-### 3. Detection engineering
+### 3. Host authentication detections
+
+- [x] Create/test a custom rule for successful privileged-access activity (rule `100010`, level 5).
+- [x] Create/test a custom rule for failed sudo authentication (rule `100011`, level 7).
+- [x] Validate Wazuh analysis configuration with `wazuh-analysisd -t` (exit code `0`).
+- [ ] Export and review sanitized rule definitions.
+- [ ] Preserve sanitized evidence showing the exact test event and corresponding alert for each rule.
+- [ ] Document test conditions, false-positive considerations, and tuning limitations.
+
+These are host authentication detections, not Cowrie honeypot detections.
+
+### 4. Cowrie-specific detection engineering
 
 For each detection, save the exact Wazuh rule or query, prerequisites, controlled test steps, expected and observed results, alert details, false-positive considerations, and limitations.
 
@@ -35,7 +53,14 @@ Candidate detections (only implement after confirming available fields):
 
 Do not assume event IDs or field names. Derive them from actual captured events and Wazuh decoder output.
 
-### 4. Investigation case study
+### 5. Vulnerability triage
+
+- [x] Perform an initial host applicability review for CVE-2026-99513.
+- [x] Check the host for the relevant NFS packages, service, and loaded modules.
+- [ ] Recheck vendor advisories and package repository status for a fixed package.
+- [ ] Record the final assessment only when supported by current vendor guidance and host evidence.
+
+### 6. Investigation case study
 
 - [ ] Build a sanitized event timeline from one controlled test.
 - [ ] Explain what the honeypot recorded and what it did not establish.
