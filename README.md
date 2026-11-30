@@ -10,11 +10,12 @@ The focus here is on documenting progress honestly: what is complete, what is un
 
 An AWS-hosted security monitoring lab using Cowrie to emulate an SSH service and Wazuh for security monitoring and investigation.
 
-**Current status:** In progress — Wazuh deployment and agent onboarding have been completed to the point of accessing the dashboard and confirming an agent is running. The next milestone is verifying that the intended Cowrie telemetry reaches Wazuh and is searchable.
+**Current status (November 30, 2026):** Wazuh dashboard and agent baseline confirmed. Two custom Wazuh rules for host authentication/privilege activity were tested: rule `100010` for successful privileged-access activity (level 5) and rule `100011` for failed sudo authentication (level 7). The temporary test account was removed. Cowrie-specific event ingestion into Wazuh is still unverified, so these rules must not be described as Cowrie detections.
 
 - [Project phases, progress log, and next milestones](./AWS-Cowrie-Wazuh-SIEM-Lab.md)
 - [Evidence plan and completion checklist](./EVIDENCE-PLAN.md)
 - [Detection development workflow](./detections/README.md)
+- [Troubleshooting log](./TROUBLESHOOTING-LOG.md)
 
 ## Other Ideas and Notes
 
