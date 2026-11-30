@@ -1,6 +1,6 @@
 # AWS Cowrie Honeypot + Wazuh SIEM Lab
 
-_Status: In progress · Last updated: 2026-11-26_
+_Status: In progress · Last updated: 2026-11-30_
 
 ## Overview
 
@@ -25,12 +25,13 @@ The aim is to build an end-to-end learning environment for security operations: 
 |---|---|---|
 | 1 | AWS foundation and Cowrie deployment | Complete |
 | 2 | Cowrie configuration and controlled SSH testing | Complete |
-| 3 | Wazuh deployment, dashboard access, and agent onboarding | In progress / baseline reached |
-| 4 | Verify Cowrie telemetry ingestion and parsing in Wazuh | Next |
-| 5 | Dashboards, alerting, and custom detections | Planned |
-| 6 | Controlled attack simulation, investigation, and ATT&CK mapping | Planned |
-| 7 | Network security review, final documentation, and portfolio report | Planned |
-| 8 | Consider carefully controlled internet-facing exposure, only if justified | Deferred |
+| 3 | Wazuh deployment, dashboard access, and agent onboarding | Baseline reached |
+| 4 | Host authentication monitoring and initial custom Wazuh rules | Initial rules tested |
+| 5 | Verify Cowrie telemetry ingestion and parsing in Wazuh | Blocked / next |
+| 6 | Dashboards, alerting, and Cowrie-specific detections | Planned |
+| 7 | Controlled attack simulation, investigation, and ATT&CK mapping | Planned |
+| 8 | Network security review, final documentation, and portfolio report | Planned |
+| 9 | Consider carefully controlled internet-facing exposure, only if justified | Deferred |
 
 ### Phase 1 — AWS foundation and Cowrie deployment
 
@@ -55,25 +56,67 @@ These were controlled tests from the project owner's own client. They should not
 
 ### Phase 3 — Wazuh deployment and agent onboarding
 
-**In progress**
+**Baseline reached**
 
 - Created the separate Wazuh environment in AWS.
 - Established access to the Wazuh dashboard.
 - Confirmed that an agent was running in the environment.
-- Began preparing the monitoring and telemetry integration workflow.
+- Restarted both EC2 instances during the November 30 troubleshooting session and confirmed that the dashboard was accessible again.
 
-**Still to verify:** that the correct agent is reporting to the intended manager, that Cowrie log files are being collected, and that Cowrie events can be searched and interpreted in Wazuh.
+An active agent and dashboard establish a working monitoring baseline, but do not by themselves prove that Cowrie's JSON log is being collected.
 
-## Next Milestones
+### Phase 4 — Wazuh host authentication monitoring and custom rules
 
-1. Confirm Wazuh manager and agent health and identify which host each agent represents.
-2. Configure and validate collection of the Cowrie JSON log.
-3. Generate a fresh controlled SSH session and confirm its events appear in Wazuh.
-4. Create useful views for SSH connections, login attempts, and command input.
-5. Develop and test detections for repeated authentication failures and suspicious command activity.
-6. Investigate a controlled test sequence, preserve sanitized evidence, and map relevant behaviours to MITRE ATT&CK.
-7. Write a concise incident-style report covering scope, evidence, analysis, detection logic, limitations, and recommendations.
-8. Review AWS security groups, host firewall rules, and costs before deciding whether to expose any service beyond the controlled test environment.
+**Initial rule tests completed — 2026-11-30**
+
+- Reviewed Wazuh authentication events after restoring access to the two lab instances.
+- Observed 11 events in the dashboard during the review; the visible events were authentication-related.
+- Created and tested two custom Wazuh rules for host authentication activity:
+  - Rule `100010`: successful privileged-access activity, severity level 5.
+  - Rule `100011`: failed sudo authentication, severity level 7.
+- Validated the Wazuh analysis configuration with `wazuh-analysisd -t`; the command returned exit code `0`.
+- Confirmed the Wazuh service was active and running after the rule work.
+- Removed the temporary `soc-test` account after testing.
+
+**Scope and limitations**
+
+These rules concern host authentication/privilege activity. They are not Cowrie-specific detections and do not demonstrate that Cowrie JSON events have reached Wazuh. The exact rule definitions and sanitized alert evidence should be added to the repository only after reviewing and exporting the final configuration and test evidence.
+
+### Vulnerability triage — CVE-2026-99513
+
+**Initial applicability review completed — 2026-11-30**
+
+- Reviewed the Cowrie host's Ubuntu AWS kernel package information; the observed installed kernel package was `7.0.0-1018.19~24.04.1`.
+- Checked for NFS-related packages, the NFS server service, and relevant loaded modules.
+- The reviewed host did not show the NFS components or service expected to make the issue directly applicable based on the checks performed.
+- No fixed package was identified in the configured package repository during the review.
+- Recorded the disposition as **monitor and await vendor/package guidance**, rather than claiming the CVE was remediated or conclusively ruled out.
+
+This was an initial host applicability assessment, not a full vulnerability assessment or proof that every possible exposure path is absent. Recheck vendor advisories and package availability as they change.
+
+### Phase 5 — Cowrie telemetry ingestion and parsing
+
+**Next priority**
+
+The Cowrie-to-Wazuh path remains unverified. During the November 30 investigation, the Wazuh events reviewed were authentication-related and no Cowrie-specific event results were found.
+
+Next steps:
+
+1. Confirm which Wazuh agent is installed on which host and which manager it reports to.
+2. Confirm the Cowrie JSON file exists, is being updated, and is readable by the collection process.
+3. Configure Wazuh log collection on the host that can access the Cowrie file.
+4. Generate a fresh controlled SSH session.
+5. Search Wazuh for the corresponding event and compare its timestamp and fields with the source JSON.
+6. Document any decoder, field mapping, or permission issues.
+
+### Remaining milestones
+
+1. Verify end-to-end Cowrie JSON ingestion and parsing in Wazuh.
+2. Build views for SSH connections, login attempts, and command input using confirmed event fields.
+3. Develop and test Cowrie-specific detections for repeated authentication failures and suspicious command activity.
+4. Investigate a controlled test sequence, preserve sanitized evidence, and map relevant behaviours to MITRE ATT&CK only where supported.
+5. Write an incident-style report covering scope, evidence, analysis, detection logic, limitations, and recommendations.
+6. Review AWS security groups, host firewall rules, and costs before deciding whether to expose any service beyond the controlled test environment.
 
 ## Architecture (Conceptual)
 
@@ -112,11 +155,14 @@ Evidence will be added as the remaining phases are completed. Public screenshots
 
 ## Current Limitations
 
-- Wazuh dashboard access and an active agent have been confirmed, but complete Cowrie-to-Wazuh event ingestion has not yet been verified.
-- Dashboards, custom rules, and an incident report are not yet complete.
+- Wazuh dashboard access and an active agent have been confirmed.
+- Two custom rules for host authentication/privilege activity were tested, but they are not Cowrie detections.
+- Cowrie-to-Wazuh event ingestion and parsing have not yet been verified.
+- No Cowrie-specific dashboard, alert, or detection has been validated.
+- The CVE-2026-99513 review was an initial applicability check; it was not a remediation.
 - The project has not been opened to unsolicited internet traffic.
 - Results so far are based on controlled testing.
 
 ## Learning Outcomes
 
-This project is intended to demonstrate practical skills in Linux administration, cloud networking, honeypot deployment, endpoint telemetry, SIEM integration, security monitoring, detection development, and incident documentation. Only completed and verified milestones should be represented as finished accomplishments on a resume.
+This project is intended to demonstrate practical skills in Linux administration, cloud networking, honeypot deployment, endpoint telemetry, SIEM integration, security monitoring, detection development, vulnerability triage, and incident documentation. Only completed and verified milestones should be represented as finished accomplishments on a resume.
