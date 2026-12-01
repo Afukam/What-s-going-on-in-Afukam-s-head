@@ -2,39 +2,30 @@
 
 A public work log for ideas, experiments, and projects I'm developing. This repository is where I connect the dots between what I'm learning, what I'm building, and what I want to investigate next.
 
-The focus here is on documenting progress honestly: what is complete, what is underway, what I learned, and what remains to be done.
-
 ## Current Featured Project
 
 ### AWS Cowrie Honeypot + Wazuh SIEM Lab
 
-An AWS-hosted security monitoring lab using Cowrie to emulate an SSH service and Wazuh for security monitoring and investigation.
+An AWS-hosted security monitoring lab using Cowrie to emulate an SSH service and Wazuh for telemetry collection, detection, and investigation.
 
-**Current status (November 30, 2026):** Wazuh dashboard and agent baseline confirmed. Two custom Wazuh rules for host authentication/privilege activity were tested: rule `100010` for successful privileged-access activity (level 5) and rule `100011` for failed sudo authentication (level 7). The temporary test account was removed. Cowrie-specific event ingestion into Wazuh is still unverified, so these rules must not be described as Cowrie detections.
+**Current status (December 1, 2026):** The Cowrie JSON log is configured for monitoring by the Wazuh agent. Wazuh's built-in JSON decoder successfully parsed Cowrie events, and live alerts were observed for Cowrie successful SSH authentication (rule 100012) and reconnaissance command activity (rule 100014). Five custom rules, 100010–100014, have been developed/exercised, with further repeatable validation and evidence capture still required.
 
-- [Project phases, progress log, and next milestones](./AWS-Cowrie-Wazuh-SIEM-Lab.md)
-- [Evidence plan and completion checklist](./EVIDENCE-PLAN.md)
-- [Detection development workflow](./detections/README.md)
+- [Project phases and progress](./AWS-Cowrie-Wazuh-SIEM-Lab.md)
+- [December 1 SIEM work log](./journal/2026-12-01-siem.md)
+- [Evidence plan](./EVIDENCE-PLAN.md)
+- [Detection engineering](./detections/README.md)
 - [Troubleshooting log](./TROUBLESHOOTING-LOG.md)
-- [Vulnerability management case study — CVE-2026-99513](./vulnerability-management/CVE-2026-99513-INITIAL-ASSESSMENT.md)
-
-## Network Security Lab — Firewall Foundation
-
-Started December 1, 2026. This workstream explores building and configuring a firewall, with the intention of applying validated network controls to the wider homelab later. The lab is at its starting stage; no firewall platform or rules are claimed as configured yet.
-
-- [Network security lab notes and planned milestones](./network-security/README.md)
+- [CVE-2026-99513 initial vulnerability assessment](./vulnerability-management/CVE-2026-99513-INITIAL-ASSESSMENT.md)
 
 ## Project Journal — Part II
 
-The project journal is continuing as a second chapter to reflect an intentionally exploratory, connect-the-dots approach to learning. New ideas may begin independently and later connect to existing projects. A separate Part II repository is planned; its creation is not yet reflected here.
+Network security and firewall experimentation have their own second journal: [What-s-going-on-in-Afukam-s-head-II](https://github.com/Afukam/What-s-going-on-in-Afukam-s-head-II).
 
-## Journal — Part II
-
-The next chapter of this evolving project journal is now available: [What-s-going-on-in-Afukam-s-head-II](https://github.com/Afukam/What-s-going-on-in-Afukam-s-head-II). Part II documents new experiments, including the network security/firewall lab, and the process of connecting independent workstreams into a broader security environment.
+Part I remains the home for the AWS Cowrie/Wazuh SIEM project, detection engineering, investigations, and related security work. Part II is where the separate network security lab and firewall build are documented. The workstreams may connect later, but their progress is tracked separately until integration is designed and tested.
 
 ## Other Ideas and Notes
 
-This repository can also hold research questions, learning notes, project ideas, and reflections that don't yet belong in a finished portfolio project.
+This repository can also hold research questions, learning notes, project ideas, and reflections that do not yet belong in a finished portfolio project.
 
 For completed or more structured cybersecurity work, see the [Cybersecurity Projects portfolio](https://github.com/Afukam/Cybersecurity-Projects).
 
