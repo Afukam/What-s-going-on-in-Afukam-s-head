@@ -28,6 +28,10 @@ Started December 1, 2026. This workstream explores building and configuring a fi
 
 The project journal is continuing as a second chapter to reflect an intentionally exploratory, connect-the-dots approach to learning. New ideas may begin independently and later connect to existing projects. A separate Part II repository is planned; its creation is not yet reflected here.
 
+## Journal — Part II
+
+The next chapter of this evolving project journal is now available: [What-s-going-on-in-Afukam-s-head-II](https://github.com/Afukam/What-s-going-on-in-Afukam-s-head-II). Part II documents new experiments, including the network security/firewall lab, and the process of connecting independent workstreams into a broader security environment.
+
 ## Other Ideas and Notes
 
 This repository can also hold research questions, learning notes, project ideas, and reflections that don't yet belong in a finished portfolio project.
