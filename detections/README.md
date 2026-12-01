@@ -1,45 +1,55 @@
-# Cowrie + Wazuh Detection Work
+# Cowrie + Wazuh Detection Engineering
 
-This directory contains the detection-development workflow for the AWS Cowrie + Wazuh lab. Keep host authentication detections separate from honeypot detections until the Cowrie telemetry path is verified.
+This directory documents custom detection development for the AWS Cowrie + Wazuh lab. Host authentication rules and Cowrie honeypot rules are tracked separately because they detect different event sources and behaviours.
 
-## Detection status — 2026-11-30
-
-### Host authentication / privilege activity
-
-Two custom Wazuh rules were tested against host authentication activity:
+## Detection status — December 1, 2026
 
 | Rule ID | Purpose | Level | Status |
 |---|---|---:|---|
-| `100010` | Successful privileged-access activity | 5 | Tested |
-| `100011` | Failed sudo authentication | 7 | Tested |
+| 100010 | Successful privileged-access / sudo-to-root activity | 5 | Tested November 30 |
+| 100011 | Failed sudo authentication | 7 | Tested November 30 |
+| 100012 | Cowrie successful SSH authentication | 8 | Live Wazuh alert observed |
+| 100013 | Cowrie failed SSH authentication | 7 | Rule developed; preserve fresh failed-login alert test |
+| 100014 | Cowrie reconnaissance command activity | 5 | Live Wazuh alerts observed |
 
-The Wazuh analysis configuration test completed successfully (`wazuh-analysisd -t`, exit code `0`), and the Wazuh service was confirmed active and running after the rule work.
+## Telemetry and parsing evidence
 
-These are host-level authentication/privilege detections. They are not Cowrie detections. The temporary `soc-test` account used during testing was removed.
+On December 1:
+- Wazuh agent sugar-honey-honey (ID 001) was confirmed Active.
+- The Cowrie JSON log at /home/cowrie/cowrie/var/log/cowrie/cowrie.json was configured for collection.
+- wazuh-logtest decoded a Cowrie JSON event using Wazuh's built-in json decoder.
+- Parsed fields included eventid, src_ip, dst_ip, dst_port, and session information.
+- A Cowrie successful SSH authentication event generated a matching alert under rule 100012.
+- Rule 100014 generated alerts for whoami, id, uname -a, pwd, and ls -la.
 
-Before publishing exported rule XML or screenshots, review and sanitize the exact rule definitions and alert evidence. Do not include account names, internal addresses, or other identifying host details.
+This confirms meaningful Cowrie JSON parsing and live Cowrie-specific detection alerts in Wazuh. Preserve the original source event and matching Wazuh alert together as repeatable evidence.
 
-## Cowrie-specific detections — not yet validated
+## Detection interpretation
 
-No Cowrie-specific Wazuh detection is claimed as implemented or validated. The November 30 Wazuh event review showed authentication-related events, but Cowrie event searches did not return matching results.
+Rule 100014 identifies basic host and environment discovery commands entered into a Cowrie session. The observed behaviours broadly map to:
+- **T1033 — System Owner/User Discovery** (whoami, id).
+- **T1082 — System Information Discovery** (uname -a).
 
-Candidate detections after ingestion is confirmed:
+This is a technique-level behavioural mapping, not attribution to a threat actor or campaign.
 
-- Repeated failed logins within a defined interval.
-- Suspicious command input in a Cowrie session.
-- A successful login after repeated failures, only if the available data supports reliable correlation.
+## Validation still required
+
+- Capture the exact final XML for each rule and explain conditions and dependencies.
+- Repeat successful SSH authentication and retain the source JSON plus rule 100012 alert.
+- Generate a fresh failed SSH authentication event and confirm rule 100013 alert output.
+- Repeat the reconnaissance command sequence and confirm rule 100014 results.
+- Evaluate false positives, field reliability, and rule frequency/ordering behaviour.
+- Record expected versus observed results with sanitized evidence.
 
 ## Required workflow
 
-1. Confirm Cowrie JSON events are collected by the intended Wazuh agent.
-2. Inspect actual event fields and decoder output; do not guess field names or rule IDs.
-3. Define a detection hypothesis and its limits.
-4. Write the rule/query using fields confirmed in the captured telemetry.
+1. Confirm the agent is active and collecting the intended Cowrie JSON file.
+2. Inspect the raw event and decoder output; use only fields confirmed in actual telemetry.
+3. State the detection hypothesis and scope.
+4. Review exact rule logic and prerequisites.
 5. Generate controlled test activity.
-6. Capture the matching event and resulting alert.
-7. Assess false positives, gaps, and tuning.
-8. Record the result using the [SIEM detection validation template](https://github.com/Afukam/SIEM-lab-series/blob/main/DETECTION-VALIDATION-TEMPLATE.md).
+6. Capture the source event and resulting Wazuh alert.
+7. Assess false positives, gaps, and tuning opportunities.
+8. Document results using the [SIEM detection validation template](https://github.com/Afukam/SIEM-lab-series/blob/main/DETECTION-VALIDATION-TEMPLATE.md).
 
-## Publication requirements
-
-For each validated detection, document the exact rule/query, prerequisites, controlled test steps, expected and observed results, alert details, false-positive considerations, and limitations. Sanitize exported rules and evidence before publication.
+For every published detection, include rule ID, purpose, severity, source event, relevant fields, test procedure, expected result, observed alert, false-positive considerations, limitations, and sanitized evidence.
