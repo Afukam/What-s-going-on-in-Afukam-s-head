@@ -18,6 +18,16 @@ An AWS-hosted security monitoring lab using Cowrie to emulate an SSH service and
 - [Troubleshooting log](./TROUBLESHOOTING-LOG.md)
 - [Vulnerability management case study — CVE-2026-99513](./vulnerability-management/CVE-2026-99513-INITIAL-ASSESSMENT.md)
 
+## Network Security Lab — Firewall Foundation
+
+Started December 1, 2026. This workstream explores building and configuring a firewall, with the intention of applying validated network controls to the wider homelab later. The lab is at its starting stage; no firewall platform or rules are claimed as configured yet.
+
+- [Network security lab notes and planned milestones](./network-security/README.md)
+
+## Project Journal — Part II
+
+The project journal is continuing as a second chapter to reflect an intentionally exploratory, connect-the-dots approach to learning. New ideas may begin independently and later connect to existing projects. A separate Part II repository is planned; its creation is not yet reflected here.
+
 ## Other Ideas and Notes
 
 This repository can also hold research questions, learning notes, project ideas, and reflections that don't yet belong in a finished portfolio project.
