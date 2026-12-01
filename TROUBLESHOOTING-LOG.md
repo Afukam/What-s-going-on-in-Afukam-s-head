@@ -129,3 +129,31 @@ Only after this should the project claim successful Cowrie-to-Wazuh integration.
 - Treat vulnerability applicability checks as time-bound assessments, not remediation claims.
 - Record failed attempts and the evidence that led to a fix.
 - Keep the honeypot isolated until monitoring, access controls, and cost controls are understood.
+
+
+## 10. December 1, 2026 — Cowrie JSON decoding and live Wazuh detections
+
+**Verified work:**
+
+- Confirmed Wazuh agent sugar-honey-honey (ID 001) was Active on Wazuh 4.14.11.
+- Confirmed the Cowrie JSON file was configured for collection at /home/cowrie/cowrie/var/log/cowrie/cowrie.json.
+- Reviewed a Cowrie SSH session containing connection negotiation, a successful login event, command activity, and session closure. Identifying source details are omitted.
+- Used wazuh-logtest with a Cowrie JSON event. Wazuh's built-in json decoder parsed the tested event; observed fields included eventid, src_ip, dst_ip, dst_port, and session information. A custom decoder was not required for this test.
+- Observed a Wazuh alert for rule 100012, the Cowrie successful SSH authentication detection.
+- Observed rule 100014 reconnaissance alerts for whoami, id, uname -a, pwd, and ls -la.
+
+**Detection inventory after this session:**
+
+| Rule ID | Purpose | Level | Evidence |
+|---|---|---:|---|
+| 100010 | Successful privileged access / sudo-to-root | 5 | Tested November 30 |
+| 100011 | Failed sudo authentication | 7 | Tested November 30 |
+| 100012 | Cowrie successful SSH authentication | 8 | Live alert observed December 1 |
+| 100013 | Cowrie failed SSH authentication | 7 | Rule developed; retain fresh matching alert test |
+| 100014 | Cowrie reconnaissance command activity | 5 | Live alerts observed December 1 |
+
+**Interpretation:** The reconnaissance commands provide examples of system/user discovery behaviour. The observed activity broadly maps to MITRE ATT&CK T1033 (System Owner/User Discovery) and T1082 (System Information Discovery). This is behavioural mapping, not threat-actor attribution.
+
+**Important distinction:** The December 1 results establish successful JSON decoding and live Cowrie-specific alerts for rules 100012 and 100014. Preserve paired raw Cowrie events and Wazuh alerts as portfolio evidence. Rule 100013 should not be described as repeatably validated until a fresh failed-login test and matching alert are captured.
+
+**Next steps:** Repeat successful and failed SSH tests; capture sanitized XML and document conditions for rules 100010–100014; confirm rule 100013 with a fresh failed-login alert; repeat reconnaissance tests and assess false positives; build dashboards and conduct an incident-style investigation.
