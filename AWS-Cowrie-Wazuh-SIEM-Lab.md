@@ -19,7 +19,7 @@ This journal uses nine granular milestones. These are more detailed than the sim
 | 5 | Cowrie JSON collection and parsing in Wazuh | Verified |
 | 6 | Cowrie-specific custom detections | Validated — rules 100012–100014 |
 | 7 | Controlled simulations, investigation, tuning, and ATT&CK mapping | In progress — rule 100015 correlation validated; investigation documented |
-| 8 | Dashboards, final reporting, and evidence packaging | In progress — 12-page screenshot set reviewed and IP-redacted; sanitized PDF prepared for repository upload |
+| 8 | Dashboards, final reporting, and evidence packaging | In progress — 12-page screenshot set reviewed and IP-redacted; sanitized PDF committed to the repository |
 | 9 | Network security review and any justified exposure decision | Deferred until after the separate network security lab |
 
 ## December 2 — Cowrie authentication policy
@@ -49,13 +49,13 @@ The source was the project owner's own test client. This was a controlled valida
 
 Reviewed the supplied 12-page Wazuh dashboard PDF containing five individual failed-login alerts, event-detail records, and the rule 100015 correlation alert. Visible IPv4 addresses and hostnames encoding IP addresses were covered with opaque redaction blocks. OCR checks across all 12 pages found no remaining IPv4 address or IP-encoded hostname patterns. The fabricated test password remains visible because it is synthetic and was not a real credential.
 
-The sanitized PDF is prepared as `2026-12-02-wazuh-alert-review-REDACTED.pdf`; binary upload remains pending.
+The sanitized PDF is committed at the repository root: [Redacted Wazuh alert-review evidence (PDF)](./2026-12-02-wazuh-alert-review-REDACTED.pdf).
 
 ## Current next steps
 
 1. Review exact active XML for all six rules.
 2. Document rule conditions, dependencies, false-positive considerations, and limitations.
-3. Commit the reviewed, redacted evidence PDF and a sanitized sample Cowrie event.
+3. Add a sanitized sample Cowrie event alongside the committed PDF evidence.
 4. Complete the investigation report and final milestone 7/8 review.
 5. Keep the honeypot under its current restricted access posture while the separate network security lab is built.
 6. Revisit milestone 9 only after a deliberate network/security review.
