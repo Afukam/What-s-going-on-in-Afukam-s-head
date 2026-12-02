@@ -18,8 +18,8 @@ This journal uses nine granular milestones. These are more detailed than the sim
 | 4 | Host authentication monitoring and custom rules | Complete — rules 100010–100011 tested |
 | 5 | Cowrie JSON collection and parsing in Wazuh | Verified |
 | 6 | Cowrie-specific custom detections | Validated — rules 100012–100014 |
-| 7 | Controlled simulations, investigation, tuning, and ATT&CK mapping | In progress — rule 100015 correlation validated; investigation documentation underway |
-| 8 | Dashboards, final reporting, and evidence packaging | In progress |
+| 7 | Controlled simulations, investigation, tuning, and ATT&CK mapping | In progress — rule 100015 correlation validated; investigation documented |
+| 8 | Dashboards, final reporting, and evidence packaging | In progress — 12-page screenshot set reviewed and IP-redacted; sanitized PDF prepared for repository upload |
 | 9 | Network security review and any justified exposure decision | Deferred until after the separate network security lab |
 
 ## December 2 — Cowrie authentication policy
@@ -45,11 +45,17 @@ The analysis configuration test returned exit code 0. The Wazuh manager was rest
 
 The source was the project owner's own test client. This was a controlled validation exercise, not evidence of an unknown attacker. See the [brute-force investigation report](./investigations/2026-12-02-ssh-brute-force.md).
 
+## December 2 — Evidence review and privacy sanitization
+
+Reviewed the supplied 12-page Wazuh dashboard PDF containing five individual failed-login alerts, event-detail records, and the rule 100015 correlation alert. Visible IPv4 addresses and hostnames encoding IP addresses were covered with opaque redaction blocks. OCR checks across all 12 pages found no remaining IPv4 address or IP-encoded hostname patterns. The fabricated test password remains visible because it is synthetic and was not a real credential.
+
+The sanitized PDF is prepared as `2026-12-02-wazuh-alert-review-REDACTED.pdf`; binary upload remains pending.
+
 ## Current next steps
 
 1. Review exact active XML for all six rules.
 2. Document rule conditions, dependencies, false-positive considerations, and limitations.
-3. Finalize screenshots/PDF and sample log evidence after privacy review.
+3. Commit the reviewed, redacted evidence PDF and a sanitized sample Cowrie event.
 4. Complete the investigation report and final milestone 7/8 review.
 5. Keep the honeypot under its current restricted access posture while the separate network security lab is built.
 6. Revisit milestone 9 only after a deliberate network/security review.
@@ -58,6 +64,6 @@ The source was the project owner's own test client. This was a controlled valida
 
 - Results are based on controlled testing from the project owner's own client.
 - Rule 100015 has been validated for one five-event, same-source scenario; broader tuning remains.
-- Public IP addresses and sensitive infrastructure identifiers must be removed or obscured before publishing screenshots.
+- Public IP addresses and sensitive infrastructure identifiers must be removed or obscured before publishing screenshots; the supplied screenshot set has now been sanitized.
 - The project has not been opened to unsolicited internet traffic.
 - The vulnerability triage documented elsewhere is an initial applicability review, not proof of remediation.
