@@ -76,17 +76,20 @@ In a real SOC investigation, the alert would prompt an analyst to:
 - This test validates one five-event, same-source scenario; it does not establish detection coverage for all brute-force techniques.
 - The alert does not prove that a real host was compromised. Cowrie presents a simulated shell rather than a normal production SSH host.
 
-## Evidence
+## Evidence and privacy review
 
-The supplied 12-page PDF contains Wazuh dashboard event-detail screenshots reviewed during this investigation, including individual Cowrie failed-login events and correlation details. Add the reviewed screenshots/PDF under this directory after final privacy review.
+The supplied 12-page Wazuh dashboard screenshot set includes five individual rule 100013 failed-login alerts, event-detail records, and the rule 100015 correlation alert showing level 10 and frequency 5.
+
+All visible IPv4 addresses and hostnames that encode IP addresses were covered with opaque redaction blocks before publication. OCR checks across all 12 pages found no remaining IPv4 address or IP-encoded hostname patterns. The fabricated test password remains visible and is explicitly identified as a synthetic lab value, not a real credential.
+
+**Prepared evidence filename:** `2026-12-02-wazuh-alert-review-REDACTED.pdf`  
+**Repository status:** Sanitized PDF prepared; binary upload remains pending.
 
 Suggested evidence names:
 - `01-individual-failed-login-events.pdf`
 - `02-brute-force-correlation-alert.pdf`
 - `03-rule-100015-configuration.png`
 - `04-analysisd-validation.png`
-
-Before publishing, remove or obscure public IP addresses and AWS/account-specific identifiers. Synthetic test credentials may be retained only if clearly labelled as fabricated lab values and never reused as real credentials.
 
 ## Conclusion
 
