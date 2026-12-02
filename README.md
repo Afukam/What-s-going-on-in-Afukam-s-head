@@ -8,10 +8,11 @@ A public work log for ideas, experiments, and projects I'm developing.
 
 An AWS-hosted security monitoring lab using Cowrie to emulate an SSH service and Wazuh for telemetry collection, detection, and investigation.
 
-**Current status (December 2, 2026):** Cowrie JSON telemetry is being collected and parsed by Wazuh. Six custom rules (100010–100015) have been exercised. A controlled five-attempt SSH failure simulation triggered rule 100015 (level 10) after five failures from the same source IP within 60 seconds. Alert investigation is documented, and the 12-page dashboard evidence has been reviewed and sanitized to remove visible IP addresses and IP-encoded hostnames. The sanitized PDF is prepared for repository upload. The honeypot remains under controlled access; unsolicited public exposure has not been enabled.
+**Current status (December 2, 2026):** Cowrie JSON telemetry is being collected and parsed by Wazuh. Six custom rules (100010–100015) have been exercised. A controlled five-attempt SSH failure simulation triggered rule 100015 (level 10) after five failures from the same source IP within 60 seconds. Alert investigation is documented, and the 12-page dashboard evidence has been reviewed and sanitized to remove visible IP addresses and IP-encoded hostnames. The sanitized 12-page PDF is committed in the repository: [Redacted Wazuh alert-review evidence (PDF)](./2026-12-02-wazuh-alert-review-REDACTED.pdf). The honeypot remains under controlled access; unsolicited public exposure has not been enabled.
 
 - [Project phases and progress](./AWS-Cowrie-Wazuh-SIEM-Lab.md)
 - [December 2 detection and investigation work log](./journal/2026-12-02-siem.md)
+- [Redacted Wazuh alert-review evidence (PDF)](./2026-12-02-wazuh-alert-review-REDACTED.pdf)
 - [Evidence plan](./EVIDENCE-PLAN.md)
 - [Detection engineering](./detections/README.md)
 - [Brute-force investigation](./investigations/2026-12-02-ssh-brute-force.md)
