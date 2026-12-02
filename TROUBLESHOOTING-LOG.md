@@ -157,3 +157,24 @@ Only after this should the project claim successful Cowrie-to-Wazuh integration.
 **Important distinction:** The December 1 results establish successful JSON decoding and live Cowrie-specific alerts for rules 100012 and 100014. Preserve paired raw Cowrie events and Wazuh alerts as portfolio evidence. Rule 100013 should not be described as repeatably validated until a fresh failed-login test and matching alert are captured.
 
 **Next steps:** Repeat successful and failed SSH tests; capture sanitized XML and document conditions for rules 100010–100014; confirm rule 100013 with a fresh failed-login alert; repeat reconnaissance tests and assess false positives; build dashboards and conduct an incident-style investigation.
+
+
+## 10. December 2, 2026 — Cowrie UserDB authentication policy
+
+**Symptom:** Cowrie did not initially have an active local `etc/userdb.txt` file and fell back to its packaged example authentication database, which included a wildcard allow entry.
+
+**Investigation:** Inspected Cowrie's authentication source to confirm that it loads the local `etc/userdb.txt` when present and otherwise falls back to the packaged example. Reviewed the wildcard matching behaviour and deny-prefix syntax.
+
+**Resolution:** Created an explicit active UserDB, removed the unrestricted wildcard allow entry, set ownership to the Cowrie service account, and restricted file permissions to mode `640`.
+
+**Validation:** An unlisted test account was rejected and produced a `cowrie.login.failed` event. A designated lab-only account authenticated into Cowrie's simulated shell and produced a `cowrie.login.success` event.
+
+## 11. December 2, 2026 — Brute-force correlation detection
+
+**Objective:** Validate whether Wazuh could correlate repeated Cowrie failed-login alerts from the same source address.
+
+**Implementation:** Added custom rule `100015`, referencing failed-login rule `100013`, with a frequency of five, a 60-second timeframe, and `<same_field>src_ip</same_field>`.
+
+**Validation:** `wazuh-analysisd -t` returned exit code `0`. The Wazuh manager was restarted and confirmed active/running. Five controlled failed SSH attempts were generated within approximately 21 seconds. Five individual rule `100013` alerts appeared, followed by a level-10 rule `100015` correlation alert with frequency `5` and the preceding events in `previous_output`.
+
+**Interpretation:** The threshold worked for the tested scenario. This was a controlled test from the project owner's own client, not evidence of an external attacker. Repeated failures can also arise from mistyped passwords, automated checks, or authorized tests.
