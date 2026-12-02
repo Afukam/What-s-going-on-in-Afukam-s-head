@@ -83,7 +83,7 @@ The supplied 12-page Wazuh dashboard screenshot set includes five individual rul
 All visible IPv4 addresses and hostnames that encode IP addresses were covered with opaque redaction blocks before publication. OCR checks across all 12 pages found no remaining IPv4 address or IP-encoded hostname patterns. The fabricated test password remains visible and is explicitly identified as a synthetic lab value, not a real credential.
 
 **Prepared evidence filename:** `2026-12-02-wazuh-alert-review-REDACTED.pdf`  
-**Repository status:** Sanitized PDF prepared; binary upload remains pending.
+**Repository status:** Sanitized PDF committed to the repository root: [Redacted Wazuh alert-review evidence (PDF)](./2026-12-02-wazuh-alert-review-REDACTED.pdf).
 
 Suggested evidence names:
 - `01-individual-failed-login-events.pdf`
