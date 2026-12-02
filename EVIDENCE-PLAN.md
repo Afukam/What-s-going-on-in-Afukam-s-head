@@ -38,7 +38,7 @@ This plan defines the evidence required to turn the current homelab into a repro
 - [ ] Preserve exact active XML for all six rules.
 - [ ] Review false positives and limitations for each rule.
 - [x] Review and sanitize the 12-page screenshot set for IP disclosure.
-- [ ] Commit the sanitized PDF to the repository.
+- [x] Commit the sanitized PDF to the repository: [Redacted Wazuh alert-review evidence (PDF)](./2026-12-02-wazuh-alert-review-REDACTED.pdf).
 
 ### Investigation and reporting
 - [x] Review individual failed-login event records.
