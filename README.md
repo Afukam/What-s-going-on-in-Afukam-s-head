@@ -1,6 +1,6 @@
 # Afukam's Project Journal
 
-A public work log for ideas, experiments, and projects I'm developing. This repository is where I connect the dots between what I'm learning, what I'm building, and what I want to investigate next.
+A public work log for ideas, experiments, and projects I'm developing.
 
 ## Current Featured Project
 
@@ -8,12 +8,13 @@ A public work log for ideas, experiments, and projects I'm developing. This repo
 
 An AWS-hosted security monitoring lab using Cowrie to emulate an SSH service and Wazuh for telemetry collection, detection, and investigation.
 
-**Current status (December 1, 2026):** The Cowrie JSON log is configured for monitoring by the Wazuh agent. Wazuh's built-in JSON decoder successfully parsed Cowrie events, and live alerts were observed for Cowrie successful SSH authentication (rule 100012) and reconnaissance command activity (rule 100014). Five custom rules, 100010–100014, have been developed/exercised, with further repeatable validation and evidence capture still required.
+**Current status (December 2, 2026):** Cowrie JSON telemetry is being collected and parsed by Wazuh. Six custom rules (100010–100015) have been exercised. A controlled five-attempt SSH failure simulation triggered rule 100015 (level 10) after five failures from the same source IP within 60 seconds. Alert investigation and evidence packaging are underway. The honeypot remains under controlled access; unsolicited public exposure has not been enabled.
 
 - [Project phases and progress](./AWS-Cowrie-Wazuh-SIEM-Lab.md)
-- [December 1 SIEM work log](./journal/2026-12-01-siem.md)
+- [December 2 detection and investigation work log](./journal/2026-12-02-siem.md)
 - [Evidence plan](./EVIDENCE-PLAN.md)
 - [Detection engineering](./detections/README.md)
+- [Brute-force investigation](./investigations/2026-12-02-ssh-brute-force.md)
 - [Troubleshooting log](./TROUBLESHOOTING-LOG.md)
 - [CVE-2026-99513 initial vulnerability assessment](./vulnerability-management/CVE-2026-99513-INITIAL-ASSESSMENT.md)
 
@@ -21,11 +22,9 @@ An AWS-hosted security monitoring lab using Cowrie to emulate an SSH service and
 
 Network security and firewall experimentation have their own second journal: [What-s-going-on-in-Afukam-s-head-II](https://github.com/Afukam/What-s-going-on-in-Afukam-s-head-II).
 
-Part I remains the home for the AWS Cowrie/Wazuh SIEM project, detection engineering, investigations, and related security work. Part II is where the separate network security lab and firewall build are documented. The workstreams may connect later, but their progress is tracked separately until integration is designed and tested.
+Part I remains the home for the AWS Cowrie/Wazuh SIEM project, detection engineering, investigations, and related security work. Part II is where the separate network security lab and firewall build are documented.
 
 ## Other Ideas and Notes
-
-This repository can also hold research questions, learning notes, project ideas, and reflections that do not yet belong in a finished portfolio project.
 
 For completed or more structured cybersecurity work, see the [Cybersecurity Projects portfolio](https://github.com/Afukam/Cybersecurity-Projects).
 
