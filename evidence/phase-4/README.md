@@ -1,10 +1,12 @@
 # Phase 4 — Sanitized Cowrie Evidence
 
-This directory is reserved for reviewed, public-safe evidence from the December 18, 2026 controlled exposure and detection-validation exercise.
+This directory contains reviewed, public-safe evidence from the December 18, 2026 controlled exposure and detection-validation exercise.
 
-## Planned public artifact
+## Published artifact
 
-- `cowrie-phase4-sanitized.json` — sanitized current Cowrie JSON events. The local copy was validated before publication and excludes source/destination IP addresses and ports, usernames, passwords, session identifiers, UUIDs, raw messages, sensor identifiers, and HASSH fingerprints.
+- [`cowrie-phase4-sanitized.jsonl`](./cowrie-phase4-sanitized.jsonl) — sanitized Cowrie event sample in JSON Lines format (one JSON object per line).
+
+The sample retains event type, UTC timestamp, SSH protocol, client version, key-exchange and algorithm-offer metadata, and session duration. It excludes source/destination IP addresses and ports, usernames, passwords, session identifiers, UUIDs, raw messages, sensor identifiers, and HASSH fingerprints.
 
 ## Event summary
 
