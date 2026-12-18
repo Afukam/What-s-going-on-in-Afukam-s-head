@@ -19,8 +19,8 @@ This journal uses nine granular milestones. These are more detailed than the sim
 | 5 | Cowrie JSON collection and parsing in Wazuh | Verified |
 | 6 | Cowrie-specific custom detections | Validated — rules 100012–100014 |
 | 7 | Controlled simulations, investigation, tuning, and ATT&CK mapping | Validated for documented scenarios — rule 100015 correlation tested; broader tuning remains |
-| 8 | Dashboards, final reporting, and evidence packaging | In progress — December 2 dashboard PDF sanitized and committed; Phase 4 report and JSON evidence prepared locally |
-| 9 | Controlled public exposure, monitoring, and post-test lockdown | Complete — one-hour test; public AWS Security Group and UFW rules removed; administrator-IP-only inbound access restored |
+| 8 | Dashboards, final reporting, and evidence packaging | In progress — December 2 dashboard PDF and sanitized Phase 4 JSONL evidence committed; final portfolio review pending |
+| 9 | Controlled public exposure, monitoring, and post-test lockdown | Complete — public exposure test completed; public AWS Security Group and UFW rules later removed; administrator-IP-only inbound access restored |
 
 ## December 2 — Cowrie authentication policy
 
@@ -45,7 +45,7 @@ The analysis configuration test returned exit code 0. The Wazuh manager was rest
 
 ## December 18 — Phase 4: controlled public exposure and detection validation
 
-A time-limited one-hour experiment temporarily allowed inbound TCP 2222 to the Cowrie honeypot from the public internet. Cowrie events and Wazuh alerts were monitored during the test.
+A controlled public-exposure experiment temporarily allowed inbound TCP 2222 to the Cowrie honeypot. Four SSH connection events were recorded between 14:14:50 and 16:08:22 UTC while the honeypot was publicly exposed. The public inbound rules were removed later, after the final recorded connection. The exact time public exposure ended is not available, so the total exposure duration is unknown.
 
 After the test, the temporary public inbound rule was removed from the AWS Security Group and the matching UFW rule was deleted. Inbound SSH management and Cowrie access were restored to the administrator's approved IPv4 /32 address. Cowrie remained active, the Wazuh dashboard remained private, and the Cowrie instance retained restricted outbound access for required management and SIEM communication.
 
@@ -67,7 +67,7 @@ These are event counts, not a claim of four independent visitors. The log contai
 
 Wazuh generated a level-7 alert under custom rule `100013` for a Cowrie failed SSH login. The reviewed alert timestamp was `2026-12-18T14:15:47.505Z`.
 
-The observed December 18 connections originated from the project owner's own source IP during controlled validation. No unsolicited external attacker activity was confirmed. The one-hour observation window is too short to draw conclusions about the volume or absence of internet-wide scanning.
+The observed December 18 connections originated from the project owner's own source IP during controlled validation. No unsolicited external attacker activity was confirmed. The observation period was limited, and its exact duration is unknown. These results cannot establish the volume or absence of internet-wide scanning.
 
 ### Evidence preservation and privacy
 
@@ -79,8 +79,7 @@ See the [Phase 4 journal](./journal/2026-12-18-phase-4.md) and [Phase 4 evidence
 
 ## Current next steps
 
-1. Add the locally reviewed sanitized JSON evidence file to the Phase 4 evidence folder.
-2. Review all public evidence for IP addresses, AWS account/resource identifiers, usernames, credentials, and other sensitive metadata.
+1. Review all public evidence for IP addresses, AWS account/resource identifiers, usernames, credentials, and other sensitive metadata.
 3. Complete the final portfolio and repository review.
 4. Perform an AWS resource and cost review before deciding whether to retain or decommission lab infrastructure.
 5. Treat any further work as a separately scoped finalization phase; do not extend public exposure merely to generate more traffic.
@@ -88,7 +87,7 @@ See the [Phase 4 journal](./journal/2026-12-18-phase-4.md) and [Phase 4 evidence
 ## Current limitations
 
 - Results are based on controlled testing from the project owner's own client; unsolicited external attacker activity was not confirmed.
-- The one-hour public exposure window is a limited observation period and does not establish detection coverage against all internet activity.
+- The public exposure period was limited, and its exact end time is unknown; it does not establish detection coverage against all internet activity.
 - Rule 100015 has been validated for the documented five-event, same-source scenario; broader tuning remains.
 - A successful connectivity test after lockdown originated from an allowlisted address and does not independently prove that unrelated internet sources were blocked.
 - Public screenshots and logs must be sanitized before publication.
